@@ -15,7 +15,7 @@ fi
 
 case "${1:---get}" in
   --get)
-    brightnessctl -m | awk -F, 'NR == 1 { print $4 }'
+    brightnessctl -m | awk -F, 'NR == 1 { print $5 }'
     ;;
   --up)
     brightnessctl set +5%
