@@ -44,17 +44,24 @@ sh $HOME/bin/random_wallpaper
 dunst -config $HOME/.config/bspwm/dunstrc &
 
 # launch battery tracker and redshift
-pkill battery-alert; ~/bin/battery-alert &
+pkill -x battery-alert 2>/dev/null || true
+if [ -x "$HOME/bin/battery-alert" ]; then "$HOME/bin/battery-alert" & fi
 pgrep -x redshift > /dev/null || redshift &
 
 # start compositor
 picom --config $HOME/.config/bspwm/picom_configurations/1.conf &
 
 # == autostart ==
-pkill flameshot; flameshot &
+if command -v flameshot >/dev/null 2>&1; then
+    pkill -x flameshot 2>/dev/null || true
+    flameshot &
+fi
 
 # launch clipboard manager daemon
-pkill greenclip; greenclip daemon &
+if command -v greenclip >/dev/null 2>&1; then
+    pkill -x greenclip 2>/dev/null || true
+    greenclip daemon &
+fi
 
 # run cursor tracker
 pkill cursor_tracker ; ~/bin/cursor_tracker.sh
