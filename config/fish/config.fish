@@ -3,7 +3,7 @@
 alias cls="clear"
 alias g="git"
 alias n="nvim"
-alias m="micro"
+alias m="nvim"
 alias cat="bat"
 alias feh="feh --scale-down"
 
