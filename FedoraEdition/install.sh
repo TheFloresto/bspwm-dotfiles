@@ -132,6 +132,7 @@ if ((!ASSUME_YES && !DRY_RUN)); then
 fi
 
 run mkdir -p "$BACKUP_DIR"
+if ((!DRY_RUN)); then printf "%s\n" "$BACKUP_DIR" > "$LOG_DIR/latest-backup"; fi
 
 if ((!SKIP_PACKAGES)); then
   info "Обновление метаданных DNF"
@@ -238,6 +239,7 @@ if ((!SKIP_SESSION)); then
     printf '%s\n' '[Desktop Entry]' 'Name=Zproger BSPWM' 'Comment=Zproger BSPWM desktop (X11)' 'Exec=/usr/local/bin/zproger-bspwm-session' 'Type=Application' 'DesktopNames=bspwm' > "$BACKUP_DIR/zproger-bspwm.desktop"
     "${SUDO[@]}" install -m 0644 "$BACKUP_DIR/zproger-bspwm.desktop" "$session_file"
   fi
+  if ((!DRY_RUN)); then : > "$BACKUP_DIR/session-installed"; fi
 fi
 
 if ((!DRY_RUN)); then
