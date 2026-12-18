@@ -31,6 +31,16 @@ export WLAN_IFACE=$(ip -o link show 2>/dev/null | awk -F': ' '$2 ~ /^wl/{print $
 ADAPTER_PATH=$(find /sys/class/power_supply -maxdepth 1 \\( -name 'AC*' -o -name 'ADP*' \\) -type d 2>/dev/null | head -n1)
 [ -n "$ADAPTER_PATH" ] && export ADAPTER=$(basename "$ADAPTER_PATH")
 
+# Build a module list that matches this machine. Desktops often have no
+# battery/backlight, and some systems have no Wi-Fi interface.
+MODULES_RIGHT=""
+[ -n "${BATTERY:-}" ] && MODULES_RIGHT="$MODULES_RIGHT battery"
+[ -n "${BACKLIGHT_CARD:-}" ] && MODULES_RIGHT="$MODULES_RIGHT backlight"
+MODULES_RIGHT="$MODULES_RIGHT alsa xkeyboard round-left time round-right space"
+[ -n "${WLAN_IFACE:-}" ] && MODULES_RIGHT="$MODULES_RIGHT wlan"
+MODULES_RIGHT="$MODULES_RIGHT powermenu"
+export MODULES_RIGHT="${MODULES_RIGHT# }"
+
 # Run on the desired monitor
 if [ -n "$MONITOR_EXTERNAL" ]; then
 	polybar top_external -r >>/tmp/polybar1.log 2>&1 & disown
