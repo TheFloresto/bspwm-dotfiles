@@ -1,0 +1,48 @@
+name: Fedora 45 port validation
+
+on:
+  push:
+    branches: [fedora45-port]
+    paths:
+      - "FedoraEdition/**"
+      - "bin/brightness"
+      - "bin/clipboard-menu"
+      - "bin/screen-lock"
+      - "config/bspwm/**"
+      - "config/fish/**"
+      - ".github/workflows/fedora45-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "FedoraEdition/**"
+      - "bin/brightness"
+      - "bin/clipboard-menu"
+      - "bin/screen-lock"
+      - "config/bspwm/**"
+      - "config/fish/**"
+
+jobs:
+  syntax-and-packages:
+    runs-on: ubuntu-latest
+    container: fedora:45
+    steps:
+      - name: Install validation tools
+        run: |
+          dnf -y install git bash shellcheck
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: |
+          bash -n FedoraEdition/install.sh
+          bash -n bin/brightness
+          bash -n bin/screen-lock
+          sh -n bin/clipboard-menu
+          sh -n config/bspwm/dual_monitors.sh
+          sh -n config/bspwm/bspwmrc
+      - name: Check changed scripts with ShellCheck
+        run: |
+          shellcheck -S error FedoraEdition/install.sh bin/brightness bin/screen-lock bin/clipboard-menu
+      - name: Resolve Fedora base packages
+        run: |
+          source FedoraEdition/packages.conf
+          dnf -y install "${FEDORA_CORE_PACKAGES[@]}"
