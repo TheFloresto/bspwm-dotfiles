@@ -10,6 +10,16 @@ This directory contains the first native Fedora port layer for the original Zpro
 - Existing GNOME installation and display manager are preserved
 - Native RPM packages installed with DNF; no Pacman, yay or AUR
 
+## Interactive Builder
+
+Run the menu front-end:
+
+```bash
+python3 FedoraEdition/builder.py
+```
+
+It offers a full install, package-only or dotfiles-only installation, optional package groups, a dry-run, and custom stage selection. The menu delegates all system changes to `install.sh`.
+
 ## Install
 
 Clone the repository and enter it:
