@@ -86,11 +86,11 @@ if [[ ! -f "$PACKAGE_FILE" ]]; then die "Не найден файл пакето
 source "$PACKAGE_FILE"
 
 if ((EUID == 0)); then
-  SUDO=()
+  die "Не запускайте установщик от root. Запустите его из обычной учётной записи с sudo."
 elif command -v sudo >/dev/null 2>&1; then
   SUDO=(sudo)
 else
-  die "Нужен sudo или запуск от root."
+  die "Нужен sudo."
 fi
 
 backup_path(){
@@ -192,7 +192,6 @@ if ((!SKIP_DOTFILES)); then
   fi
 
   if [[ -d "$ROOT_DIR/Images" ]]; then
-    backup_path "$HOME/Images"
     run mkdir -p "$HOME/Images"
     # Add bundled assets without overwriting files the user already has.
     run cp -an -- "$ROOT_DIR/Images/." "$HOME/Images/"
@@ -221,6 +220,14 @@ if ((!SKIP_SESSION)); then
     printf '[DRY-RUN] install X11 session entry: %s\n' "$session_file"
   else
     "${SUDO[@]}" install -d -m 0755 /usr/local/bin /usr/share/xsessions
+    if [[ -e "$session_script" || -L "$session_script" ]]; then
+      run mkdir -p "$BACKUP_DIR/system/usr/local/bin"
+      run "${SUDO[@]}" cp -a -- "$session_script" "$BACKUP_DIR/system/usr/local/bin/"
+    fi
+    if [[ -e "$session_file" || -L "$session_file" ]]; then
+      run mkdir -p "$BACKUP_DIR/system/usr/share/xsessions"
+      run "${SUDO[@]}" cp -a -- "$session_file" "$BACKUP_DIR/system/usr/share/xsessions/"
+    fi
     printf '%s\n' '#!/usr/bin/env bash' 'set -e' 'exec bspwm' | "${SUDO[@]}" tee "$session_script" >/dev/null
     "${SUDO[@]}" chmod 0755 "$session_script"
     printf '%s\n' '[Desktop Entry]' 'Name=Zproger BSPWM' 'Comment=Zproger BSPWM desktop (X11)' 'Exec=/usr/local/bin/zproger-bspwm-session' 'Type=Application' 'DesktopNames=bspwm' > "$BACKUP_DIR/zproger-bspwm.desktop"
