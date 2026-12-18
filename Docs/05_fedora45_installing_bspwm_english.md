@@ -98,3 +98,14 @@ sudo rm -f /usr/local/bin/zproger-bspwm-session
 ```
 
 This does not uninstall packages or modify GNOME. Restore user dotfiles manually from the backup directory if needed.
+
+
+## Restore saved backups
+
+To restore files saved before installation, run:
+
+```bash
+bash FedoraEdition/restore-backups.sh
+```
+
+The script restores saved user files and the previous BSPWM session entry if one existed. It does not uninstall RPM packages; newly copied user files without a previous backup are left in place.
