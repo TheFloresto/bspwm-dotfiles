@@ -35,6 +35,9 @@ jobs:
         run: |
           python3 -m py_compile FedoraEdition/builder.py
           bash -n FedoraEdition/install.sh
+          bash -n FedoraEdition/doctor.sh
+          bash -n FedoraEdition/restore-backups.sh
+          bash -n config/polybar/launch.sh
           bash -n bin/brightness
           bash -n bin/screen-lock
           sh -n bin/clipboard-menu
@@ -42,7 +45,7 @@ jobs:
           sh -n config/bspwm/bspwmrc
       - name: Check changed scripts with ShellCheck
         run: |
-          shellcheck -S error FedoraEdition/install.sh bin/brightness bin/screen-lock bin/clipboard-menu
+          shellcheck -S error FedoraEdition/install.sh FedoraEdition/doctor.sh FedoraEdition/restore-backups.sh config/polybar/launch.sh bin/brightness bin/screen-lock bin/clipboard-menu
       - name: Resolve Fedora base packages
         run: |
           source FedoraEdition/packages.conf
