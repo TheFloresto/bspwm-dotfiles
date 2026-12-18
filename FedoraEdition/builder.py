@@ -32,7 +32,7 @@ ZPROGER BSPWM — FEDORA EDITION
 1. Full base install (packages + dotfiles + X11 session)
 2. Install base packages only
 3. Install dotfiles only
-4. Install optional package groups
+4. Install base + optional packages only
 5. Preview full installation (dry-run)
 6. Custom options (skip selected stages)
 7. Run read-only diagnostics
@@ -48,7 +48,7 @@ ZPROGER BSPWM — FEDORA EDITION
         if choice == "3":
             return run_installer("--skip-packages", "--skip-session")
         if choice == "4":
-            return run_installer("--extras")
+            return run_installer("--extras", "--skip-dotfiles", "--skip-session")
         if choice == "5":
             return run_installer("--dry-run")
         if choice == "7":
