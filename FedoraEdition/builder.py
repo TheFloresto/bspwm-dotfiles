@@ -9,6 +9,7 @@ from pathlib import Path
 
 INSTALLER = Path(__file__).resolve().with_name("install.sh")
 DOCTOR = Path(__file__).resolve().with_name("doctor.sh")
+RESTORE = Path(__file__).resolve().with_name("restore-backups.sh")
 
 
 def run_installer(*options: str) -> int:
@@ -36,6 +37,7 @@ ZPROGER BSPWM — FEDORA EDITION
 5. Preview full installation (dry-run)
 6. Custom options (skip selected stages)
 7. Run read-only diagnostics
+8. Restore saved backups
 0. Exit
 """
         )
@@ -51,6 +53,11 @@ ZPROGER BSPWM — FEDORA EDITION
             return run_installer("--extras", "--skip-dotfiles", "--skip-session")
         if choice == "5":
             return run_installer("--dry-run")
+        if choice == "8":
+            if not RESTORE.is_file():
+                print(f"Restore script not found: {RESTORE}", file=sys.stderr)
+                return 2
+            return subprocess.run(["bash", str(RESTORE)], check=False).returncode
         if choice == "7":
             if not DOCTOR.is_file():
                 print(f"Diagnostics script not found: {DOCTOR}", file=sys.stderr)
@@ -71,7 +78,7 @@ ZPROGER BSPWM — FEDORA EDITION
             return run_installer(*args)
         if choice == "0":
             return 0
-        print("Unknown option. Please choose 0–7.")
+        print("Unknown option. Please choose 0–8.")
 
 
 if __name__ == "__main__":
