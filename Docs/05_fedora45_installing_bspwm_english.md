@@ -23,6 +23,16 @@ Packages are split into a required base and optional desktop, terminal, media an
 ./FedoraEdition/install.sh --dry-run
 ```
 
+## Interactive Builder
+
+Start the menu:
+
+```bash
+python3 FedoraEdition/builder.py
+```
+
+The menu offers a full install, packages-only or dotfiles-only setup, optional groups, a dry-run, and custom stage selection. All system changes are delegated to the single `install.sh` implementation.
+
 ## Install
 
 Base installation:
