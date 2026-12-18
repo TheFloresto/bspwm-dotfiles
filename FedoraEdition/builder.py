@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 INSTALLER = Path(__file__).resolve().with_name("install.sh")
+DOCTOR = Path(__file__).resolve().with_name("doctor.sh")
 
 
 def run_installer(*options: str) -> int:
@@ -34,6 +35,7 @@ ZPROGER BSPWM — FEDORA EDITION
 4. Install optional package groups
 5. Preview full installation (dry-run)
 6. Custom options (skip selected stages)
+7. Run read-only diagnostics
 0. Exit
 """
         )
@@ -49,6 +51,11 @@ ZPROGER BSPWM — FEDORA EDITION
             return run_installer("--extras")
         if choice == "5":
             return run_installer("--dry-run")
+        if choice == "7":
+            if not DOCTOR.is_file():
+                print(f"Diagnostics script not found: {DOCTOR}", file=sys.stderr)
+                return 2
+            return subprocess.run(["bash", str(DOCTOR)], check=False).returncode
         if choice == "6":
             args: list[str] = []
             if input("Skip package installation? [y/N] ").strip().lower() == "y":
@@ -64,7 +71,7 @@ ZPROGER BSPWM — FEDORA EDITION
             return run_installer(*args)
         if choice == "0":
             return 0
-        print("Unknown option. Please choose 0–6.")
+        print("Unknown option. Please choose 0–7.")
 
 
 if __name__ == "__main__":
