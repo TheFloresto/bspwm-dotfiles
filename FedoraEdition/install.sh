@@ -188,8 +188,11 @@ if ((!SKIP_DOTFILES)); then
     run chmod -R u+rwX "$HOME/bin"
   fi
 
-  if [[ -d "$ROOT_DIR/Images" && ! -e "$HOME/Pictures/Zproger-BSPWM" ]]; then
-    run cp -a -- "$ROOT_DIR/Images" "$HOME/Pictures/Zproger-BSPWM"
+  if [[ -d "$ROOT_DIR/Images" ]]; then
+    backup_path "$HOME/Images"
+    run mkdir -p "$HOME/Images"
+    # Add bundled assets without overwriting files the user already has.
+    run cp -an -- "$ROOT_DIR/Images/." "$HOME/Images/"
   fi
 
   # Resolve old hard-coded author paths only in the known GTK bookmarks file.
