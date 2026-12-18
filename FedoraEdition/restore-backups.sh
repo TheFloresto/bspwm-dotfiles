@@ -40,7 +40,8 @@ if [[ -f "$BACKUP_DIR/session-installed" ]]; then
     saved="$BACKUP_DIR/system/$relative"
     target="/$relative"
     if [[ -e "$saved" || -L "$saved" ]]; then
-      sudo install -D -m 0644 "$saved" "$target"
+      sudo install -d -m 0755 "$(dirname "$target")"
+      sudo cp -a -- "$saved" "$target"
       printf '[ OK ] Restored %s\n' "$target"
     else
       sudo rm -f -- "$target"
