@@ -82,3 +82,18 @@ Backups and logs are stored under:
 This is the initial installer/package layer, not a claim that every optional script and third-party component has been ported. Some original features depend on packages outside Fedora's standard repositories (for example Greenclip, i3lock-color, rofi Bluetooth scripts, or the original brightness helper). Those are being tracked separately rather than silently pulling software from unreviewed sources.
 
 Read [the Russian Fedora 45 guide](../Docs/04_fedora45_installing_bspwm_russian.md) for the setup flow and limitations.
+
+
+## Diagnostics
+
+After installation, run the read-only system check:
+
+```bash
+bash FedoraEdition/doctor.sh
+```
+
+The interactive Builder also has a diagnostics entry. The check reports missing required commands, configuration files, X11 session state, and Mesa packages. It does not change the system.
+
+## Fonts
+
+Fedora packages provide JetBrains Mono and Font Awesome. The original configuration also uses Nerd Font / Material Design glyphs; those fonts are not bundled in this repository. Some decorative symbols may therefore fall back to another glyph until the matching fonts are installed by the user.
