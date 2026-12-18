@@ -7,7 +7,7 @@ alias m="micro"
 alias cat="bat"
 alias feh="feh --scale-down"
 
-alias reflector_update="sudo reflector --latest 5 --sort rate --save /etc/pacman.d/mirrorlist"
+alias dnf_refresh="sudo dnf makecache --refresh"
 
 # Display critical errors
 alias syslog_emerg="sudo dmesg --level=emerg,alert,crit"
@@ -26,8 +26,8 @@ alias vacuum_time="journalctl --vacuum-time=2weeks"
 
 set -U fish_greeting
 set fish_color_command green
-set -gx EDITOR micro
-set -gx VISUAL micro
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 set -gx BROWSER /usr/bin/firefox
 
 
