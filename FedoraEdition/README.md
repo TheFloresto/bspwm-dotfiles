@@ -97,3 +97,14 @@ The interactive Builder also has a diagnostics entry. The check reports missing 
 ## Fonts
 
 Fedora packages provide JetBrains Mono and Font Awesome. The original configuration also uses Nerd Font / Material Design glyphs; those fonts are not bundled in this repository. Some decorative symbols may therefore fall back to another glyph until the matching fonts are installed by the user.
+
+
+## Restore saved backups
+
+Use the Builder menu entry or run:
+
+```bash
+bash FedoraEdition/restore-backups.sh
+```
+
+The script restores files that were backed up before replacement and restores/removes the BSPWM session entry when the installer created it. It does not uninstall RPM packages, and newly copied user files without an earlier backup are left in place.
