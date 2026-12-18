@@ -1,6 +1,23 @@
 #!/bin/sh
 
-# Показывает историю буфера обмена (демон greenclip) через rofi.
-# При выборе записи rofi вызывает "greenclip print <выбранная строка>",
-# а greenclip сам копирует её обратно в системный буфер обмена.
-rofi -modi "clipboard:greenclip print" -show clipboard
+# Prefer Greenclip when installed (full clipboard history).
+if command -v greenclip >/dev/null 2>&1; then
+  exec rofi -modi "clipboard:greenclip print" -show clipboard
+fi
+
+# Fedora's base repositories do not provide the original AUR Greenclip package.
+# Without it, offer the current clipboard entry rather than a broken hotkey.
+if ! command -v xclip >/dev/null 2>&1; then
+  notify-send "Clipboard" "Install Greenclip or xclip to use the clipboard menu."
+  exit 1
+fi
+
+current=$(xclip -o -selection clipboard 2>/dev/null || true)
+[ -n "$current" ] || {
+  notify-send "Clipboard" "The clipboard is empty."
+  exit 0
+}
+
+selected=$(printf '%s\n' "$current" | rofi -dmenu -i -p "Clipboard")
+[ -n "$selected" ] || exit 0
+printf '%s' "$selected" | xclip -selection clipboard
