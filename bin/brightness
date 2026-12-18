@@ -1,42 +1,30 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-# Graphics card
-CARD=$(basename "$(find /sys/class/backlight/* | head -n 1)")
-
-# Print current brightness as a percentage
-get_backlight() {
-	if [[ "$CARD" == *"intel_"* ]]; then
-		brightnessctl --device "$CARD" -m | awk -F, '{print $4}'
-	else
-		light -G
-	fi
-}
-
-# Increase brightness
-inc_backlight() {
-	if [[ "$CARD" == *"intel_"* ]]; then
-		brightnessctl --device "$CARD" set +5%
-	else
-		light -A 5
-	fi
-}
-
-# Decrease brightness
-dec_backlight() {
-	if [[ "$CARD" == *"intel_"* ]]; then
-		brightnessctl --device "$CARD" set 5%-
-	else
-		light -U 5
-	fi
-}
-
-# Execute accordingly
-if [[ "$1" == "--get" ]]; then
-	get_backlight
-elif [[ "$1" == "--up" ]]; then
-	inc_backlight
-elif [[ "$1" == "--down" ]]; then
-	dec_backlight
-else
-	get_backlight
+# Use the kernel backlight interface through brightnessctl. This works with
+# amdgpu_bl, Intel and other backlight providers; no GPU-vendor guessing.
+if ! command -v brightnessctl >/dev/null 2>&1; then
+  printf '%s\n' "brightnessctl is not installed." >&2
+  exit 127
 fi
+
+if ! compgen -G '/sys/class/backlight/*' >/dev/null; then
+  printf '%s\n' "No backlight device was found under /sys/class/backlight." >&2
+  exit 1
+fi
+
+case "${1:---get}" in
+  --get)
+    brightnessctl -m | awk -F, 'NR == 1 { print $4 }'
+    ;;
+  --up)
+    brightnessctl set +5%
+    ;;
+  --down)
+    brightnessctl set 5%-
+    ;;
+  *)
+    printf 'Usage: %s [--get|--up|--down]\n' "$0" >&2
+    exit 2
+    ;;
+esac
