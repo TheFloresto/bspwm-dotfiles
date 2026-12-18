@@ -28,11 +28,12 @@ jobs:
     steps:
       - name: Install validation tools
         run: |
-          dnf -y install git bash shellcheck
+          dnf -y install git bash shellcheck python3
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Check shell syntax
         run: |
+          python3 -m py_compile FedoraEdition/builder.py
           bash -n FedoraEdition/install.sh
           bash -n bin/brightness
           bash -n bin/screen-lock
