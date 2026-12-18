@@ -27,6 +27,10 @@ BACKLIGHT_PATH=$(find /sys/class/backlight -mindepth 1 -maxdepth 1 2>/dev/null |
 # Auto-detect the wireless interface for [module/wlan] вместо захардкоженного "wlan0"
 export WLAN_IFACE=$(ip -o link show 2>/dev/null | awk -F': ' '$2 ~ /^wl/{print $2; exit}')
 
+# Detect the AC adapter name instead of assuming ACAD.
+ADAPTER_PATH=$(find /sys/class/power_supply -maxdepth 1 \\( -name 'AC*' -o -name 'ADP*' \\) -type d 2>/dev/null | head -n1)
+[ -n "$ADAPTER_PATH" ] && export ADAPTER=$(basename "$ADAPTER_PATH")
+
 # Run on the desired monitor
 if [ -n "$MONITOR_EXTERNAL" ]; then
 	polybar top_external -r >>/tmp/polybar1.log 2>&1 & disown
