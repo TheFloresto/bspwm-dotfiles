@@ -77,7 +77,7 @@ The original Builder and installation guide are for Arch Linux only:
 [EN](Docs/01_installing_arch_linux_with_bspwm_english.md) · [RU](Docs/00_installing_arch_linux_with_bspwm_russian.md).
 
 ### Fedora 45 — Fedora Edition (BSPWM on X11)
-A separate Fedora-native installer uses DNF/RPM and keeps GNOME installed:
+A separate Fedora-native installer and interactive Builder use DNF/RPM and keep GNOME installed:
 [Quick start](FedoraEdition/README.md) · [RU guide](Docs/04_fedora45_installing_bspwm_russian.md) · [EN guide](Docs/05_fedora45_installing_bspwm_english.md).
 
 Preview the Fedora installation before applying changes:
@@ -92,7 +92,7 @@ Preview the Fedora installation before applying changes:
 <!-- ERRORS -->
 ## :moyai: Post-installation fixes
 Complete instructions for corrections: https://youtu.be/9zewiGf7j-A
-* **The brightness of the screen is not displayed on the bar**. This error is due to the fact that the Builder was unable to automatically install drivers for the video card or processor. You need to go to [Arch Wiki](https://wiki.archlinux.org/) and do the installation manually.
+* **Brightness is missing from Polybar**. On the original Arch edition, check the device-specific backlight setup. On Fedora Edition, the `brightness` helper uses `brightnessctl`; if the machine exposes no `/sys/class/backlight` device (common on desktops), the brightness module is not applicable. AMD graphics rendering itself uses the in-kernel `amdgpu` driver and Mesa.
 * **The battery is not displayed on the bar**. Go to `~/.config/polybar/modules.ini` and edit the `[module/battery]` module according to the polybar instructions to match your `battery` and `adapter` data.
 * **Hangs animation or terminals**. The problem is that you may not be using graphics drivers or may be working from a virtual machine. You need to open `~/.config/bspwm/bspwmrc` and comment out the line with the `picom` startup.
 * **Interface problem**. If you are not using a `1920x1080 monitor`, the interface may not look like it should. In that case you need to manually edit the configuration.
