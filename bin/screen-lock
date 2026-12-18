@@ -1,31 +1,42 @@
-#!/bin/bash
-
-# https://github.com/Raymo111/i3lock-color
-
-fg=c0caf5
-wrong=db4b4b
-date=7aa2f7
-verify=7aa2f7
+#!/usr/bin/env bash
+set -euo pipefail
 
 lock_image="$HOME/Images/system/lock_screen.png"
 
-# sxhkd - глобальный хоткей-демон и не завязан на конкретное окно, поэтому его бинды
-# (например super+space) продолжают срабатывать поверх i3lock и меняют состояние
-# окна за экраном блокировки. Останавливаем sxhkd на время блокировки и гарантированно
-# возобновляем его после (даже если i3lock завершится аварийно), иначе экран
-# блокировки можно "свернуть" не вводя пароль.
-pkill -STOP sxhkd
-trap 'pkill -CONT sxhkd' EXIT
+# Keep keyboard shortcuts from changing the desktop while the lock screen is up.
+pkill -STOP -x sxhkd 2>/dev/null || true
+resume_sxhkd() { pkill -CONT -x sxhkd 2>/dev/null || true; }
+trap resume_sxhkd EXIT INT TERM
 
-i3lock -n --force-clock -i $lock_image -e --indicator --radius=20 \
---ring-width=40 --inside-color=$fg --ring-color=$fg --insidever-color=$verify \
---ringver-color=$verify --insidewrong-color=$wrong --ringwrong-color=$wrong \
---line-uses-inside --keyhl-color=$verify --separator-color=$verify --bshl-color=$verify \
---time-str="%H:%M" --time-size=140 --date-str="%a, %d %b" --date-size=45 --verif-text="Verifying Password..." \
---wrong-text="Wrong Password!" --noinput-text="" --greeter-text="Type the password to Unlock" --ind-pos="650:760" \
---time-font="Fira Code:style=Bold" --date-font="Fira Code" --verif-font="Fira Code" --greeter-font="Fira Code" \
---wrong-font="Fira Code" --verif-size=23 --greeter-size=23 --wrong-size=23 --time-pos="650:540" --date-pos="650:600" \
---greeter-pos="650:930" --wrong-pos="650:970" --verif-pos="650:805" --date-color=$date --time-color=$date --greeter-color=$fg \
---wrong-color=$wrong --verif-color=$verify --verif-pos="650:970" --pointer=default --refresh-rate=0 --pass-media-keys \
---pass-volume-keys
+if ! command -v i3lock >/dev/null 2>&1; then
+  echo "i3lock is not installed." >&2
+  exit 127
+fi
 
+# i3lock-color supports the original themed arguments. Fedora's stock i3lock
+# does not, so use its portable image-lock mode when those options are absent.
+if i3lock --help 2>&1 | grep -q -- '--ring-color'; then
+  fg=c0caf5
+  wrong=db4b4b
+  date=7aa2f7
+  verify=7aa2f7
+  exec i3lock -n --force-clock -i "$lock_image" -e --indicator --radius=20 \
+    --ring-width=40 --inside-color="$fg" --ring-color="$fg" --insidever-color="$verify" \
+    --ringver-color="$verify" --insidewrong-color="$wrong" --ringwrong-color="$wrong" \
+    --line-uses-inside --keyhl-color="$verify" --separator-color="$verify" --bshl-color="$verify" \
+    --time-str="%H:%M" --time-size=140 --date-str="%a, %d %b" --date-size=45 \
+    --verif-text="Verifying Password..." --wrong-text="Wrong Password!" \
+    --noinput-text="" --greeter-text="Type the password to Unlock" --ind-pos="650:760" \
+    --time-font="Fira Code:style=Bold" --date-font="Fira Code" --verif-font="Fira Code" \
+    --greeter-font="Fira Code" --wrong-font="Fira Code" --verif-size=23 --greeter-size=23 \
+    --wrong-size=23 --time-pos="650:540" --date-pos="650:600" --greeter-pos="650:930" \
+    --wrong-pos="650:970" --verif-pos="650:805" --date-color="$date" --time-color="$date" \
+    --greeter-color="$fg" --wrong-color="$wrong" --verif-color="$verify" \
+    --pointer=default --refresh-rate=0 --pass-media-keys --pass-volume-keys
+fi
+
+if [[ -f "$lock_image" ]]; then
+  exec i3lock -n -e -i "$lock_image"
+else
+  exec i3lock -n -e
+fi
