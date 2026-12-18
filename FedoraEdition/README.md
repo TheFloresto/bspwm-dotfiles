@@ -1,0 +1,74 @@
+# Zproger BSPWM — Fedora Edition
+
+This directory contains the first native Fedora port layer for the original Zproger BSPWM dotfiles.
+
+## Target
+
+- Fedora 45 Workstation Minimal
+- X11 session with BSPWM + SXHKD
+- Polybar, Picom, Rofi and Dunst
+- Existing GNOME installation and display manager are preserved
+- Native RPM packages installed with DNF; no Pacman, yay or AUR
+
+## Install
+
+Clone the repository and enter it:
+
+```bash
+git clone https://github.com/TheFloresto/bspwm-dotfiles.git
+cd bspwm-dotfiles
+git switch fedora45-port
+chmod +x FedoraEdition/install.sh
+```
+
+Preview all planned actions first:
+
+```bash
+./FedoraEdition/install.sh --dry-run
+```
+
+Install the BSPWM/X11 base and dotfiles:
+
+```bash
+./FedoraEdition/install.sh
+```
+
+Install optional desktop, terminal, media and development packages too:
+
+```bash
+./FedoraEdition/install.sh --extras
+```
+
+Useful flags:
+
+| Flag | Meaning |
+| --- | --- |
+| `--dry-run` | Preview without changing the machine |
+| `--skip-packages` | Skip DNF |
+| `--skip-dotfiles` | Skip copying user configuration |
+| `--skip-session` | Do not create the X11 login entry |
+| `--extras` | Install optional package groups |
+| `--yes` | Skip final confirmation |
+| `--allow-other-fedora` | Permit a Fedora release other than 45 |
+
+## Safety behavior
+
+- Does not uninstall GNOME or replace GDM.
+- Does not switch the user's default shell.
+- Does not overwrite `~/.xinitrc`, `/etc/X11/xinitrc`, or global desktop settings.
+- Does not enable Tor, MPD, Bluetooth, or other unrelated services.
+- Existing managed dotfiles are copied into a timestamped backup before replacement.
+- DNF uses Fedora package names. Packages unavailable in enabled repositories are skipped where DNF supports it.
+- A separate `Zproger BSPWM` X11 session is added under `/usr/share/xsessions`.
+
+Backups and logs are stored under:
+
+```
+~/.local/state/zproger-bspwm/
+```
+
+## Current port status
+
+This is the initial installer/package layer, not a claim that every optional script and third-party component has been ported. Some original features depend on packages outside Fedora's standard repositories (for example Greenclip, i3lock-color, rofi Bluetooth scripts, or the original brightness helper). Those are being tracked separately rather than silently pulling software from unreviewed sources.
+
+Read [the Russian Fedora 45 guide](../Docs/04_fedora45_installing_bspwm_russian.md) for the setup flow and limitations.
