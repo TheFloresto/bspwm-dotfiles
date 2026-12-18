@@ -50,6 +50,20 @@ Include optional package groups:
 
 The installer asks for confirmation. Use `--yes` for an unattended run.
 
+## Post-install diagnostics
+
+Run the read-only diagnostics:
+
+```bash
+bash FedoraEdition/doctor.sh
+```
+
+It checks required commands, configuration files, session type, and Mesa packages. It does not modify the system. The same check is available from the Builder menu.
+
+## Fonts
+
+Fedora Edition installs JetBrains Mono and Font Awesome from Fedora repositories. The original configuration also references Nerd Font and Material Design Icons; those font files are not bundled in this repository. Some decorative symbols may use fallback glyphs until the matching fonts are installed.
+
 ## Log in to BSPWM
 
 Log out after installation and select **Zproger BSPWM** from the display manager's session menu. GNOME remains installed and available.
