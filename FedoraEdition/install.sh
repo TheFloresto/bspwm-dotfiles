@@ -191,6 +191,11 @@ if ((!SKIP_DOTFILES)); then
     run chmod -R u+rwX "$HOME/bin"
   fi
 
+  # These entry points are executed directly by bspwm/polybar autostart.
+  for executable in "$HOME/.config/bspwm/bspwmrc" "$HOME/.config/polybar/launch.sh" "$HOME/bin/battery-alert" "$HOME/bin/cursor_tracker.sh"; do
+    [[ -f "$executable" ]] && run chmod u+x "$executable"
+  done
+
   if [[ -d "$ROOT_DIR/Images" ]]; then
     run mkdir -p "$HOME/Images"
     # Add bundled assets without overwriting files the user already has.
