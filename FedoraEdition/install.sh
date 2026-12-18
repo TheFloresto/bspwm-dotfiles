@@ -104,14 +104,17 @@ backup_path(){
 }
 
 install_group(){
+  local allow_missing="$1"; shift
   local label="$1"; shift
   local -a pkgs=("$@")
   (("${#pkgs[@]}" == 0)) && return 0
   info "Установка группы: $label"
+  local -a dnf_args=(install -y)
+  if [[ "$allow_missing" == "1" ]]; then dnf_args+=(--skip-unavailable); fi
   if ((DRY_RUN)); then
-    printf '[DRY-RUN]'; printf ' %q' "${SUDO[@]}" dnf install -y --skip-unavailable "${pkgs[@]}"; printf '\n'
-  elif ! "${SUDO[@]}" dnf install -y --skip-unavailable "${pkgs[@]}"; then
-    warn "Группа '$label' завершилась с ошибкой. Установка продолжится; см. лог."
+    printf '[DRY-RUN]'; printf ' %q' "${SUDO[@]}" dnf "${dnf_args[@]}" "${pkgs[@]}"; printf '\n'
+  elif ! "${SUDO[@]}" dnf "${dnf_args[@]}" "${pkgs[@]}"; then
+    warn "Группа '$label' завершилась с ошибкой. См. лог."
     return 1
   fi
   return 0
@@ -133,12 +136,12 @@ run mkdir -p "$BACKUP_DIR"
 if ((!SKIP_PACKAGES)); then
   info "Обновление метаданных DNF"
   run "${SUDO[@]}" dnf makecache
-  install_group "BSPWM / X11 (обязательная)" "${FEDORA_CORE_PACKAGES[@]}" || die "Не удалось установить базовую группу BSPWM."
+  install_group 0 "BSPWM / X11 (обязательная)" "${FEDORA_CORE_PACKAGES[@]}" || die "Не удалось установить базовую группу BSPWM."
   if ((INSTALL_EXTRAS)); then
-    install_group "Desktop" "${FEDORA_DESKTOP_PACKAGES[@]}" || true
-    install_group "Terminal" "${FEDORA_TERMINAL_PACKAGES[@]}" || true
-    install_group "Media" "${FEDORA_MEDIA_PACKAGES[@]}" || true
-    install_group "Development" "${FEDORA_DEV_PACKAGES[@]}" || true
+    install_group 1 "Desktop" "${FEDORA_DESKTOP_PACKAGES[@]}" || true
+    install_group 1 "Terminal" "${FEDORA_TERMINAL_PACKAGES[@]}" || true
+    install_group 1 "Media" "${FEDORA_MEDIA_PACKAGES[@]}" || true
+    install_group 1 "Development" "${FEDORA_DEV_PACKAGES[@]}" || true
   fi
 else
   info "Установка пакетов пропущена (--skip-packages)."
