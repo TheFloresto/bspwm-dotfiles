@@ -18,7 +18,7 @@
 
 </br>
 
- - OS: [**`Arch Linux`**](https://archlinux.org/)
+ - OS: **Arch Linux** (original edition) / **Fedora 45** (Fedora Edition)
  - WM: [**`BSPWM`**](https://github.com/baskerville/bspwm)
  - Bar: [**`Polybar`**](https://github.com/polybar/polybar)
  - Compositor: [**`Picom`**](https://github.com/yshui/picom)
@@ -71,7 +71,22 @@
 
 <!-- INSTALLATION -->
 ## :blue_book: Installation
-A guide to installing the system and graphical shell via builder: [EN](Docs/01_installing_arch_linux_with_bspwm_english.md), [RU](Docs/00_installing_arch_linux_with_bspwm_russian.md). 
+
+### Arch Linux — original edition
+The original Builder and installation guide are for Arch Linux only:
+[EN](Docs/01_installing_arch_linux_with_bspwm_english.md) · [RU](Docs/00_installing_arch_linux_with_bspwm_russian.md).
+
+### Fedora 45 — Fedora Edition (BSPWM on X11)
+A separate Fedora-native installer uses DNF/RPM and keeps GNOME installed:
+[Quick start](FedoraEdition/README.md) · [RU guide](Docs/04_fedora45_installing_bspwm_russian.md) · [EN guide](Docs/05_fedora45_installing_bspwm_english.md).
+
+Preview the Fedora installation before applying changes:
+
+```bash
+./FedoraEdition/install.sh --dry-run
+```
+
+**Important:** Do not run the original `Builder/install.py` on Fedora. It invokes Pacman/AUR and is retained for the Arch edition. 
 
 
 <!-- ERRORS -->
